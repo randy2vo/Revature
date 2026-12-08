@@ -1,0 +1,530 @@
+/* =====================================================================
+   styles.css : Employee Registration form
+   Built from "02 CSS Foundation". Each block is tagged with its Topic.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   TOPIC 13 · CSS Variables (custom properties)
+   Declared once on :root, reused everywhere with var(--name).
+   --------------------------------------------------------------------- */
+:root {
+  --primary: #3b2a8f;
+  --primary-dark: #1e1b5e;
+  --primary-tint: #ece9fb;
+  --accent: #12c79a;
+  --danger: #d6336c;
+
+  --bg: #f7f7fb;
+  --surface: #ffffff;
+  --text: #1f2333;
+  --muted: #6b6f85;
+  --border: #e3e3ee;
+
+  --radius: 12px;
+  --gap: 1.5rem;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Variables cascade, so a dark theme is just a few lines in a media query */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #8f7cf0;
+    --primary-dark: #0f0e33;
+    --primary-tint: #2a2650;
+    --bg: #12121c;
+    --surface: #1c1c2b;
+    --text: #ececf5;
+    --muted: #a0a3b8;
+    --border: #33344a;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   TOPIC 04 · Element selectors
+   Universal selector, element selector and grouped selectors.
+   --------------------------------------------------------------------- */
+
+/* universal: reset sizing so width includes padding + border (Topic 06) */
+* {
+  box-sizing: border-box;
+}
+
+/* Topic 01 + 03: a rule = selector + declarations; text properties */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* group of element selectors: one rule, many selectors */
+h1, h2, h3 {
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+/* element selector: constrain and centre every section */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+
+/* ---------------------------------------------------------------------
+   TOPIC 11 · Flexbox : header and nav
+   --------------------------------------------------------------------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;   /* logo left, nav right */
+  align-items: center;
+  background-color: var(--primary-dark);
+  padding: 1rem 2rem;
+}
+
+.logo {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #fff;                       /* class beats the h1 element rule (Topic 10) */
+}
+
+.logo span {                         /* descendant selector */
+  color: var(--accent);
+}
+
+/* Topic 08: child selector, direct children only */
+.nav > ul {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav a {
+  color: #fff;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+}
+
+/* Topic 08: pseudo-class for state */
+.nav a:hover,
+.nav a:focus-visible {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Topic 08: attribute selector + pseudo-element
+   external links (target="_blank") get an arrow */
+a[target="_blank"]::after {
+  content: " ↗︎";
+}
+
+
+/* ---------------------------------------------------------------------
+   TOPIC 05 · Class and ID selectors : hero banner
+   #hero is unique (an anchor target), .btn is reusable
+   --------------------------------------------------------------------- */
+#hero {
+  background: linear-gradient(135deg, #1e1b5e, #3b2a8f);
+  color: #fff;
+  text-align: center;
+  max-width: none;
+  padding: 4rem 1.25rem;
+}
+
+#hero h2 {
+  color: #fff;
+  font-size: 2.25rem;               /* Topic 03: rem scales with root font size */
+  margin: 0 0 0.5rem;
+}
+
+#hero p {
+  margin: 0 0 1.5rem;
+  opacity: 0.9;                     /* Topic 03: colour family */
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #062a22;
+}
+
+.btn-primary:hover {
+  background: #0fb08a;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+
+/* Topic 07: adjacent sibling, gap between neighbouring buttons */
+.btn + .btn {
+  margin-left: 0.5rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   TOPIC 06 · Box model : cards
+   content -> padding -> border -> margin
+   --------------------------------------------------------------------- */
+main {
+  padding: 2rem 1.25rem 1rem;
+}
+
+.card {
+  background: var(--surface);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 0 0 var(--gap);
+  min-width: 0;                      /* lets a fieldset shrink on small screens */
+  box-shadow: var(--shadow);
+}
+
+/* Topic 08: pseudo-element, mint bar after each legend (like the h2 bar) */
+.card legend {
+  padding: 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.card legend::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--accent);
+  margin-top: 4px;
+}
+
+
+/* ---------------------------------------------------------------------
+   TOPIC 14 · CSS Grid : two-column form layout
+   --------------------------------------------------------------------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* two equal columns */
+  gap: 1.25rem var(--gap);
+}
+
+/* like the "featured" card: a wide field spans both columns */
+.field-wide {
+  grid-column: span 2;
+}
+
+
+/* ---------------------------------------------------------------------
+   Form controls
+   Topic 11 flexbox: stack label + control in a column
+   --------------------------------------------------------------------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field label,
+.field .label {
+  font-weight: 600;
+}
+
+/* Topic 08: the asterisk comes from a pseudo-element, not the HTML */
+.required::after {
+  content: " *";
+  color: var(--danger);
+}
+
+.field small {
+  color: var(--muted);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Topic 08: state pseudo-classes */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-tint);
+}
+
+/* only after the user has interacted with the field */
+input:user-valid:not([type="file"]):not([type="color"]):not([type="range"]),
+select:user-valid,
+textarea:user-valid {
+  border-color: var(--accent);
+}
+
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: var(--danger);
+}
+
+::placeholder {
+  color: var(--muted);
+}
+
+/* Topic 07: sibling selector, spacing between a label and its control */
+label + input[type="file"],
+label + input[type="color"],
+label + input[type="range"] {
+  margin-top: 0.25rem;
+}
+
+input[type="color"] {
+  width: 4rem;
+  height: 2.5rem;
+  padding: 0.15rem;
+  cursor: pointer;
+}
+
+input[type="range"] {
+  accent-color: var(--primary);
+  width: 100%;
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.45rem 0.9rem;
+  font: inherit;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+/* ---------------------------------------------------------------------
+   Radio + checkbox "chips"
+   Topic 11 flexbox: wrap + gap
+   Topic 07 sibling: input:checked + label styles the label after it
+   --------------------------------------------------------------------- */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* hide the native control, keep it focusable and accessible */
+.chip-group input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.chip-group label {
+  padding: 0.45rem 1.1rem;
+  background: var(--primary-tint);
+  color: var(--primary);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.chip-group label:hover {
+  border-color: var(--primary);
+}
+
+.chip-group input:checked + label {
+  background: var(--primary);
+  color: #fff;
+}
+
+.chip-group input:checked + label::before {
+  content: "✓ ";
+}
+
+.chip-group input:focus-visible + label {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+
+/* ---------------------------------------------------------------------
+   Confirmation + buttons
+   --------------------------------------------------------------------- */
+.confirm {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: var(--gap);
+}
+
+.confirm input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--primary);
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* the form's buttons sit on a light surface: restyle the outline variant */
+.actions .btn-outline {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.actions .btn-outline:hover {
+  background: var(--primary-tint);
+}
+
+.actions .btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.actions .btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+/* Topic 07: the adjacent-sibling margin is not needed inside a gap container */
+.actions .btn + .btn {
+  margin-left: 0;
+}
+
+
+/* ---------------------------------------------------------------------
+   TOPIC 09 · Cascade : footer
+   Two rules for the same selector. The later one wins on conflicts,
+   and the <p> inside inherits the white colour.
+   --------------------------------------------------------------------- */
+.site-footer {
+  color: #aaa;                       /* earlier rule: overridden below */
+}
+
+.site-footer {
+  background: var(--primary-dark);
+  color: #fff;                       /* same selector, later: wins */
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+
+/* ---------------------------------------------------------------------
+   TOPIC 10 · Specificity (reference for this file)
+     p                -> 1     element
+     .required        -> 10    class
+     #hero            -> 100   id
+   `#hero h2` (101) beats the global `h1, h2, h3` (1), which is why the
+   hero heading is white instead of indigo. No !important needed.
+   --------------------------------------------------------------------- */
+
+
+/* ---------------------------------------------------------------------
+   TOPIC 08 · Zebra stripe (:nth-child) on the form cards
+   --------------------------------------------------------------------- */
+.employee-form > .card:nth-child(even) {
+  border-left: 5px solid var(--accent);
+}
+
+.employee-form > .card:nth-child(odd) {
+  border-left: 5px solid var(--primary);
+}
+
+
+/* ---------------------------------------------------------------------
+   TOPIC 12 · Responsive web design : media queries
+   Breakpoints mirror the deck: 900px and 600px
+   --------------------------------------------------------------------- */
+img {
+  max-width: 100%;                   /* flexible images */
+}
+
+@media (max-width: 900px) {
+  #hero h2 {
+    font-size: 1.9rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    flex-direction: column;          /* stacked header */
+    gap: 0.75rem;
+  }
+
+  .nav > ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;      /* one column */
+  }
+
+  .field-wide {
+    grid-column: span 1;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .btn + .btn {
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}
